@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MolarMind · Lauren Begazo Fernandez · Odontología</title>
+<meta name="description" content="MolarMind: presentación profesional, tratamientos odontológicos, blog y contacto para pacientes.">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#faf6f1; --cream-2:#f2ebe3; --sand:#e4d8cb; --taupe:#8c7667; --taupe-d:#5e4d42;
+  --sage:#9aa592; --sage-d:#6f7b68; --ink:#3a312b; --white:#fffdfb;
+  --serif:'Cormorant Garamond',Georgia,serif; --sans:'Jost',system-ui,sans-serif;
+  --r:18px; --shadow:0 18px 50px -24px rgba(94,77,66,.35);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:var(--sans);font-weight:300;color:var(--ink);background:var(--cream);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1140px,92%);margin:auto}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.1;color:var(--taupe-d)}
+h2{font-size:clamp(2.2rem,4.4vw,3.2rem)}
+.eyebrow{font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;color:var(--sage-d);font-weight:500;margin-bottom:14px;display:block}
+section{padding:110px 0}
+.lead{max-width:560px;color:#6d5f55;margin-top:16px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 30px;border-radius:99px;font-weight:400;font-size:.95rem;letter-spacing:.04em;border:1px solid var(--taupe);transition:.3s;cursor:pointer;font-family:inherit}
+.btn.fill{background:var(--taupe);color:var(--white)}
+.btn.fill:hover{background:var(--taupe-d);border-color:var(--taupe-d)}
+.btn.line{color:var(--taupe-d)}
+.btn.line:hover{background:var(--taupe);color:var(--white)}
+
+/* NAV */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:.35s;padding:14px 0}
+nav.solid{background:rgba(250,246,241,.92);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--sand)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:1.5rem;font-weight:600;color:var(--taupe-d)}
+.brand img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.links{display:flex;gap:30px;align-items:center;font-size:.92rem;letter-spacing:.04em}
+.links a:not(.btn){position:relative;color:var(--taupe-d)}
+.links a:not(.btn)::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:1px;background:var(--sage-d);transition:.3s}
+.links a:not(.btn):hover::after{width:100%}
+.links .btn{padding:9px 22px}
+.burger{display:none;background:none;border:0;width:30px;height:22px;position:relative;cursor:pointer}
+.burger span{position:absolute;left:0;width:100%;height:1.5px;background:var(--taupe-d);transition:.3s}
+.burger span:nth-child(1){top:2px}.burger span:nth-child(2){top:10px}.burger span:nth-child(3){top:18px}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding:130px 0 80px;background:
+  radial-gradient(900px 500px at 85% 20%,rgba(154,165,146,.22),transparent 60%),
+  radial-gradient(700px 500px at 0% 100%,rgba(228,216,203,.8),transparent 60%),var(--cream)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:70px;align-items:center}
+.hero h1{font-size:clamp(3rem,6.6vw,5.4rem);margin:6px 0 22px}
+.hero h1 em{font-style:italic;color:var(--sage-d);font-weight:400}
+.hero p{max-width:480px;color:#6d5f55;font-size:1.08rem}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:36px}
+.stats{display:flex;gap:44px;margin-top:54px;padding-top:28px;border-top:1px solid var(--sand)}
+.stats b{display:block;font-family:var(--serif);font-size:2.2rem;font-weight:500;color:var(--taupe-d)}
+.stats span{font-size:.82rem;letter-spacing:.08em;color:var(--taupe)}
+.portrait{position:relative}
+.portrait .frame{border-radius:240px 240px var(--r) var(--r);overflow:hidden;aspect-ratio:4/5;box-shadow:var(--shadow);background:var(--sand)}
+.portrait .frame img{width:100%;height:100%;object-fit:cover}
+.portrait::before{content:"";position:absolute;inset:-18px 18px 18px -18px;border:1px solid var(--sage);border-radius:240px 240px var(--r) var(--r);z-index:-1}
+.badge{position:absolute;left:-30px;bottom:40px;background:var(--white);padding:14px 20px;border-radius:14px;box-shadow:var(--shadow);display:flex;gap:12px;align-items:center;font-size:.88rem;color:var(--taupe-d)}
+.badge svg{width:30px;height:30px;color:var(--sage-d)}
+
+/* ABOUT */
+.about{background:var(--white)}
+.about .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;align-items:center}
+.collage{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.collage img{width:100%;height:100%;object-fit:cover;border-radius:var(--r);box-shadow:var(--shadow)}
+.collage .a{aspect-ratio:3/4}.collage .b{aspect-ratio:3/4;margin-top:50px}
+.about p{margin-top:18px;color:#6d5f55}
+.quote{font-family:var(--serif);font-style:italic;font-size:1.55rem;color:var(--sage-d);margin-top:30px;padding-left:22px;border-left:2px solid var(--sage)}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.pills span{padding:7px 18px;border:1px solid var(--sand);border-radius:99px;font-size:.85rem;color:var(--taupe-d);background:var(--cream)}
+
+/* CAREER */
+.career{background:var(--cream-2)}
+.timeline{margin-top:54px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;position:relative}
+.timeline::before{content:"";position:absolute;top:9px;left:0;right:0;height:1px;background:var(--sage)}
+.step{position:relative;padding-top:38px}
+.step::before{content:"";position:absolute;top:0;left:0;width:19px;height:19px;border-radius:50%;background:var(--cream-2);border:1.5px solid var(--sage-d)}
+.step::after{content:"";position:absolute;top:6px;left:6px;width:7px;height:7px;border-radius:50%;background:var(--sage-d)}
+.step small{color:var(--sage-d);letter-spacing:.2em;font-size:.75rem;text-transform:uppercase;font-weight:500}
+.step h3{font-size:1.55rem;margin:6px 0 8px}
+.step p{font-size:.95rem;color:#6d5f55}
+
+/* TREATMENTS */
+.treat-head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.grid{margin-top:54px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{background:var(--white);border:1px solid var(--sand);border-radius:var(--r);padding:34px 30px;transition:.35s;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:var(--sage)}
+.ico{width:54px;height:54px;border-radius:50%;background:var(--cream-2);display:grid;place-items:center;color:var(--sage-d);margin-bottom:20px}
+.ico svg{width:26px;height:26px}
+.card h3{font-size:1.65rem;margin-bottom:8px}
+.card p{font-size:.95rem;color:#6d5f55}
+
+/* GALLERY */
+.gallery{background:var(--white)}
+.masonry{columns:4;column-gap:16px;margin-top:50px}
+.masonry figure{break-inside:avoid;margin-bottom:16px;border-radius:14px;overflow:hidden;position:relative;cursor:zoom-in}
+.masonry img{width:100%;transition:.6s}
+.masonry figure:hover img{transform:scale(1.05)}
+.masonry figcaption{position:absolute;inset:auto 0 0 0;padding:30px 16px 12px;color:#fff;font-size:.82rem;letter-spacing:.06em;background:linear-gradient(transparent,rgba(58,49,43,.65));opacity:0;transition:.3s}
+.masonry figure:hover figcaption{opacity:1}
+.lb{position:fixed;inset:0;background:rgba(40,33,28,.9);display:none;place-items:center;z-index:100;padding:30px;cursor:zoom-out}
+.lb.on{display:grid}.lb img{max-height:90vh;border-radius:10px}
+
+/* BLOG */
+.posts{margin-top:54px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.post{background:var(--white);border-radius:var(--r);overflow:hidden;border:1px solid var(--sand);transition:.35s;display:flex;flex-direction:column}
+.post:hover{box-shadow:var(--shadow);transform:translateY(-6px)}
+.post img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.post div{padding:26px 28px 30px}
+.post small{color:var(--sage-d);letter-spacing:.18em;text-transform:uppercase;font-size:.72rem;font-weight:500}
+.post h3{font-size:1.55rem;margin:8px 0 10px}
+.post p{font-size:.94rem;color:#6d5f55}
+.post details summary{cursor:pointer;list-style:none;margin-top:14px;color:var(--taupe);font-size:.9rem;letter-spacing:.05em}
+.post details summary::-webkit-details-marker{display:none}
+.post details[open] summary{display:none}
+.post details p{margin-top:10px}
+
+/* CONTACT */
+.contact{background:var(--taupe-d);color:var(--cream)}
+.contact h2,.contact .eyebrow{color:var(--cream)}
+.contact .eyebrow{color:var(--sage)}
+.contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.contact .lead{color:#d9cdc1}
+.info{margin-top:36px;display:grid;gap:18px}
+.info a{display:flex;gap:16px;align-items:center;padding:18px 22px;border:1px solid rgba(255,255,255,.18);border-radius:14px;transition:.3s}
+.info a:hover{background:rgba(255,255,255,.07);border-color:var(--sage)}
+.info svg{width:24px;height:24px;color:var(--sage);flex:none}
+.info small{display:block;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:#bfb1a3}
+.info b{font-weight:400;font-size:1.08rem}
+form{background:var(--cream);color:var(--ink);padding:40px;border-radius:var(--r);display:grid;gap:16px}
+form h3{font-size:1.8rem}
+label{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--taupe)}
+input,select,textarea{width:100%;margin-top:6px;padding:13px 16px;border:1px solid var(--sand);border-radius:12px;background:var(--white);font:inherit;color:var(--ink);outline:0;transition:.25s}
+input:focus,select:focus,textarea:focus{border-color:var(--sage-d);box-shadow:0 0 0 3px rgba(154,165,146,.25)}
+textarea{resize:vertical;min-height:100px}
+form .note{font-size:.8rem;color:var(--taupe)}
+
+footer{background:#4a3d34;color:#cbbfb3;padding:36px 0;font-size:.88rem}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+footer .brand{color:var(--cream);font-size:1.25rem}footer .brand img{width:34px;height:34px}
+footer a:hover{color:#fff}
+
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:960px){
+  section{padding:80px 0}
+  .hero .wrap,.about .wrap,.contact .wrap{grid-template-columns:1fr;gap:50px}
+  .portrait{max-width:420px;margin:0 auto 0}.badge{left:10px}
+  .timeline{grid-template-columns:1fr 1fr;row-gap:40px}.timeline::before{display:none}
+  .grid,.posts{grid-template-columns:1fr 1fr}
+  .masonry{columns:3}
+  .burger{display:block}
+  .links{position:fixed;inset:0 0 auto 0;top:0;flex-direction:column;background:var(--cream);padding:100px 0 40px;gap:22px;transform:translateY(-100%);transition:.4s;box-shadow:var(--shadow);z-index:-1}
+  .links.open{transform:none}
+}
+@media(max-width:600px){
+  body{font-size:16px}
+  .grid,.posts,.timeline{grid-template-columns:1fr}
+  .masonry{columns:2;column-gap:10px}
+  .stats{gap:26px}
+  form{padding:28px 22px}
+  .collage .b{margin-top:30px}
+}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+.card{cursor:pointer}
+.card .more{display:inline-block;margin-top:16px;font-size:.85rem;letter-spacing:.06em;color:var(--sage-d);transition:.3s}
+.card:hover .more{transform:translateX(4px)}
+.modal{position:fixed;inset:0;z-index:120;display:none;align-items:flex-start;justify-content:center;background:rgba(48,40,34,.6);backdrop-filter:blur(6px);overflow-y:auto;padding:4vh 16px}
+.modal.on{display:flex}
+.panel{background:var(--cream);width:min(860px,100%);border-radius:24px;overflow:hidden;box-shadow:0 30px 80px -20px rgba(0,0,0,.45);position:relative;animation:pop .4s ease}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:none}}
+.panel .close{position:absolute;top:16px;right:16px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,253,251,.92);color:var(--taupe-d);font-size:1.5rem;cursor:pointer;z-index:2;line-height:1}
+.panel .close:hover{background:#fff}
+.panel .cover{height:260px;background-size:cover;background-position:center 30%;position:relative}
+.panel .cover::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(58,49,43,.7))}
+.panel .cover h2{position:absolute;left:36px;right:70px;bottom:22px;color:#fff;font-size:clamp(1.9rem,4vw,2.7rem);z-index:1}
+.panel .cover small{position:absolute;left:36px;top:22px;z-index:1;color:#fff;letter-spacing:.2em;text-transform:uppercase;font-size:.74rem;background:rgba(111,123,104,.85);padding:6px 14px;border-radius:99px}
+.panel .body{padding:36px}
+.panel .body>p.intro{font-size:1.08rem;color:#5d5047}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:30px}
+.panel h4{font-family:var(--serif);font-size:1.5rem;font-weight:500;color:var(--taupe-d);margin-bottom:10px}
+.panel ul{list-style:none}
+.panel ul li{position:relative;padding-left:24px;margin-bottom:9px;font-size:.96rem;color:#5d5047}
+.panel ul li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--sage)}
+.panel ol{list-style:none;counter-item:step;margin-top:4px}
+.panel ol li{counter-increment:step;position:relative;padding:0 0 16px 48px;font-size:.96rem;color:#5d5047}
+.panel ol li::before{content:counter(step);position:absolute;left:0;top:-2px;width:32px;height:32px;border-radius:50%;background:var(--cream-2);border:1px solid var(--sage);color:var(--sage-d);display:grid;place-items:center;font-family:var(--serif);font-size:1.1rem}
+.panel ol li::after{content:"";position:absolute;left:15px;top:32px;bottom:2px;width:1px;background:var(--sand)}
+.panel ol li:last-child::after{display:none}
+.chip{display:inline-flex;gap:10px;align-items:center;background:var(--cream-2);border-radius:14px;padding:14px 18px;margin-top:26px;font-size:.95rem;color:var(--taupe-d);width:100%}
+.chip b{font-weight:500}
+.note{margin-top:20px;padding:16px 20px;border-left:3px solid var(--sage);background:var(--white);border-radius:0 12px 12px 0;font-style:italic;color:#5d5047;font-size:.96rem}
+.panel .foot{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px;padding-top:24px;border-top:1px solid var(--sand)}
+.panel .art p{margin-bottom:16px;color:#5d5047}
+.panel .meta{font-size:.82rem;color:var(--taupe);letter-spacing:.06em;margin-bottom:18px}
+/* proceso */
+.proceso{background:var(--cream-2)}
+.steps{margin-top:54px;display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.pstep{background:var(--white);border-radius:var(--r);padding:30px 26px;border:1px solid var(--sand);position:relative}
+.pstep b{font-family:var(--serif);font-size:3.2rem;color:var(--sand);line-height:1;display:block;margin-bottom:8px}
+.pstep h3{font-size:1.5rem;margin-bottom:8px}.pstep p{font-size:.94rem;color:#6d5f55}
+/* internado */
+.intern{background:linear-gradient(135deg,#6f7b68,#59644f);color:var(--cream)}
+.intern h2,.intern .eyebrow{color:var(--cream)}.intern .eyebrow{color:#d6dccf}
+.intern .wrap{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.intern .lead{color:#e3e8dd}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.tags button{font:inherit;font-size:.88rem;padding:9px 18px;border-radius:99px;border:1px solid rgba(255,255,255,.4);background:transparent;color:var(--cream);cursor:pointer;transition:.3s}
+.tags button:hover{background:var(--cream);color:var(--sage-d)}
+.offers{display:grid;gap:14px}
+.offers div{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:20px 24px}
+.offers b{font-family:var(--serif);font-weight:500;font-size:1.4rem;display:block}
+.offers span{font-size:.93rem;color:#e3e8dd}
+.intern .btn{margin-top:34px;background:var(--cream);color:var(--sage-d);border-color:var(--cream)}
+.intern .btn:hover{background:#fff}
+/* valores */
+.values{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:60px}
+.values div{padding:24px;border-radius:var(--r);background:var(--cream);border:1px solid var(--sand)}
+.values b{font-family:var(--serif);font-size:1.4rem;font-weight:500;color:var(--taupe-d);display:block;margin-bottom:4px}
+.values span{font-size:.92rem;color:#6d5f55}
+/* skills */
+.skills{margin-top:64px;display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start}
+.bar{margin-bottom:18px}.bar div{display:flex;justify-content:space-between;font-size:.9rem;color:var(--taupe-d);margin-bottom:6px}
+.bar i{display:block;height:5px;border-radius:9px;background:var(--sand);overflow:hidden}
+.bar i::after{content:"";display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sage),var(--sage-d));border-radius:9px;transition:width 1.6s ease}
+.bar.in i::after{width:var(--w)}
+/* faq */
+.faq{background:var(--white)}
+.faq .wrap{max-width:860px}
+.qa{border-bottom:1px solid var(--sand)}
+.qa summary{list-style:none;cursor:pointer;padding:22px 0;font-family:var(--serif);font-size:1.45rem;color:var(--taupe-d);display:flex;justify-content:space-between;gap:20px;align-items:center}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"+";font-family:var(--sans);font-weight:300;font-size:1.6rem;color:var(--sage-d);transition:.3s}
+.qa[open] summary::after{transform:rotate(45deg)}
+.qa p{padding:0 40px 24px 0;color:#6d5f55}
+.post{cursor:pointer}.post .rd{display:block;margin-top:14px;color:var(--taupe);font-size:.9rem;letter-spacing:.05em}
+.post .t{display:flex;justify-content:space-between;align-items:center}.post .t em{font-style:normal;color:var(--taupe);font-size:.78rem}
+@media(max-width:960px){.steps{grid-template-columns:1fr 1fr}.intern .wrap,.skills{grid-template-columns:1fr;gap:44px}.values{grid-template-columns:1fr}}
+@media(max-width:600px){.cols{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.panel .body{padding:26px 22px}.panel .cover{height:200px}.panel .cover h2{left:22px}.panel .cover small{left:22px}}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap">
+    <a href="#inicio" class="brand"><img src="img/logo.png" alt="Logo MolarMind">MolarMind</a>
+    <button class="burger" id="burger" aria-label="Menú"><span></span><span></span><span></span></button>
+    <div class="links" id="links">
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#carrera">Carrera</a>
+      <a href="#tratamientos">Tratamientos</a>
+      <a href="#galeria">Galería</a>
+      <a href="#internado">Internado</a>
+      <a href="#blog">Blog</a>
+      <a href="#contacto" class="btn fill">Agendar</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="inicio">
+  <div class="wrap">
+    <div class="rv">
+      <span class="eyebrow">Odontología · Chiclayo, Perú</span>
+      <h1>Sonrisas cuidadas con <em>mente</em> y corazón</h1>
+      <p>Soy Lauren Begazo Fernandez, estudiante de la carrera de Odontología en la Universidad San Martín de Porres (Chiclayo). Este ciclo realizo mi internado y creo MolarMind para compartir mi proceso y acompañarte a cuidar tu salud oral con cercanía.</p>
+      <div class="cta">
+        <a href="#contacto" class="btn fill">Solicitar una cita</a>
+        <a href="#tratamientos" class="btn line">Ver tratamientos</a>
+      </div>
+      <div class="stats">
+        <div><b>22</b><span>AÑOS</span></div>
+        <div><b>Internado</b><span>CICLO ACTUAL</span></div>
+        <div><b>USMP</b><span>CHICLAYO</span></div>
+      </div>
+    </div>
+    <div class="portrait rv">
+      <div class="frame"><img src="img/foto10.jpg" alt="Odontóloga sonriendo con un modelo dental"></div>
+      <div class="badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.600-7 10-7 10z"/></svg>
+        <span>Atención con<br><b style="font-weight:500">calidez y detalle</b></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="about" id="sobre-mi">
+  <div class="wrap">
+    <div class="collage rv">
+      <img class="a" src="img/foto4.jpg" alt="Atención de un paciente en clínica" style="object-position:70% 40%">
+      <img class="b" src="img/foto1.jpg" alt="Revisión a una paciente">
+    </div>
+    <div class="rv">
+      <span class="eyebrow">Sobre mí</span>
+      <h2>Una odontología humana, paso a paso</h2>
+      <p>Soy Lauren Begazo Fernandez, tengo 22 años y estudio la carrera de Odontología en la Universidad San Martín de Porres, filial Chiclayo. Para mí, cada boca cuenta una historia. Me apasiona la odontología porque une ciencia, precisión manual y trato humano: detrás de cada tratamiento hay una persona que merece sentirse segura y escuchada.</p>
+      <p>Este ciclo inicio mi <b style="font-weight:500">internado</b> y busco pacientes con diversos tratamientos por realizar: endodoncias, exodoncias, restauraciones, periodoncia, espigo muñón y odontopediatría. Atiendo desde niños hasta adultos mayores, siempre explicando qué hago y por qué lo hago.</p>
+      <div class="quote">“Mis manos cuidan sonrisas, pero también historias.”</div>
+      <div class="pills"><span>Prevención</span><span>Rehabilitación</span><span>Odontopediatría</span><span>Endodoncia</span><span>Periodoncia</span><span>Cirugía oral</span></div>
+    </div>
+  </div>
+  <div class="wrap" style="display:block;margin-top:70px"><span class="eyebrow rv">Mi forma de trabajar</span>
+    <div class="values">
+      <div class="rv"><b>Explicar antes de actuar</b><span>Te cuento qué encontré, qué propongo y por qué. Decidir informado te da tranquilidad.</span></div>
+      <div class="rv"><b>Cuidar el detalle</b><span>Precisión manual, bioseguridad rigurosa y cuidado en cada paso del procedimiento.</span></div>
+      <div class="rv"><b>Trato humano</b><span>Escucho tus miedos, respeto tus tiempos y adapto la atención a cada paciente, grande o pequeño.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="career" id="carrera">
+  <div class="wrap">
+    <span class="eyebrow rv">Mi carrera</span>
+    <h2 class="rv">Un camino de constante aprendizaje</h2>
+    <p class="lead rv">Formación, práctica clínica y ganas de crecer cada día.</p>
+    <div class="timeline">
+      <div class="step rv"><small>Vocación</small><h3>El inicio</h3><p>La decisión de dedicar mi vida al cuidado de la salud oral y a la sonrisa de las personas.</p></div>
+      <div class="step rv"><small>Formación</small><h3>Universidad San Martín de Porres</h3><p>Estudios de Odontología en la filial Chiclayo: teoría, laboratorio y simulación con la mirada en la excelencia clínica.</p></div>
+      <div class="step rv"><small>Práctica</small><h3>Clínicas docentes</h3><p>Atención supervisada a pacientes: prevención, restauraciones, endodoncia, cirugía, prótesis y odontopediatría.</p></div>
+      <div class="step rv"><small>Este ciclo</small><h3>Internado</h3><p>Etapa final de mi formación: atiendo pacientes en clínica y comparto mi proceso en MolarMind.</p></div>
+    </div>
+    <div class="skills">
+      <div class="rv"><h3 style="font-size:1.9rem;margin-bottom:22px">Áreas en las que me formo</h3>
+        <div class="bar"><div><span>Operatoria y restauraciones</span></div><i style="--w:90%"></i></div>
+        <div class="bar"><div><span>Odontopediatría</span></div><i style="--w:92%"></i></div>
+        <div class="bar"><div><span>Periodoncia y prevención</span></div><i style="--w:85%"></i></div>
+        <div class="bar"><div><span>Endodoncia</span></div><i style="--w:80%"></i></div>
+        <div class="bar"><div><span>Cirugía oral y exodoncias</span></div><i style="--w:80%"></i></div>
+        <div class="bar"><div><span>Rehabilitación y prótesis</span></div><i style="--w:78%"></i></div>
+      </div>
+      <div class="rv"><h3 style="font-size:1.9rem;margin-bottom:14px">Más allá de la clínica</h3>
+        <p style="color:#6d5f55">Creo que un buen odontólogo también educa. Por eso comparto lo que aprendo en MolarMind: consejos de prevención, explicaciones de tratamientos y el día a día de la práctica clínica.</p>
+        <div class="pills"><span>Educación en salud oral</span><span>Bioseguridad</span><span>Trabajo en equipo</span><span>Atención integral</span><span>Aprendizaje continuo</span></div>
+        <p style="color:#6d5f55;margin-top:20px">Los porcentajes de las barras son una guía visual de mis áreas de mayor práctica y afinidad, no una calificación.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tratamientos">
+  <div class="wrap">
+    <div class="treat-head">
+      <div class="rv"><span class="eyebrow">Tratamientos</span><h2>Lo que puedo hacer por tu sonrisa</h2></div>
+      <p class="lead rv" style="margin:0">Procedimientos explicados con claridad, para que decidas con confianza.</p>
+    </div>
+    <div class="grid">
+      <article class="card rv" data-t="limpieza" tabindex="0" role="button"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.200L18 9l-4.200 1.800L12 15l-1.800-4.200L6 9l4.200-1.800z"/><path d="M18 15l.8 1.700L20.500 17.500l-1.700.8L18 20l-.8-1.700-1.700-.8 1.700-.8z"/></svg></div><h3>Limpieza dental</h3><p>Profilaxis para eliminar placa y manchas superficiales, dejando tus dientes frescos y saludables.</p><span class="more">Ver detalles →</span></article>
+      <article class="card rv" data-t="detartraje" tabindex="0" role="button"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20L14 10"/><path d="M14 10l3-3 3 3-3 3z"/><path d="M6 14l-2 2M9 17l-2 2"/></svg></div><h3>Detartraje</h3><p>Remoción del sarro acumulado sobre y bajo la encía para prevenir gingivitis y enfermedad periodontal.</p><span class="more">Ver detalles →</span></article>
+      <article class="card rv" data-t="restauraciones" tabindex="0" role="button"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4c-2 0-3.500 1.500-3.500 4 0 3 1.500 4 2 8 .3 2 1.200 4 2.500 4s1.500-3 2.500-3 1.200 3 2.500 3 2.200-2 2.500-4c.5-4 2-5 2-8 0-2.500-1.500-4-3.500-4-1.500 0-2 .8-3.500.8S8.500 4 7 4z"/></svg></div><h3>Curaciones y restauraciones</h3><p>Restauraciones con resina para tratar caries y recuperar la forma, función y estética del diente.</p><span class="more">Ver detalles →</span></article>
+      <article class="card rv" data-t="incrustaciones" tabindex="0" role="button"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 12h6M12 9v6"/></svg></div><h3>Incrustaciones</h3><p>Restauraciones indirectas de alta precisión para dientes con mayor destrucción, duraderas y estéticas.</p><span class="more">Ver detalles →</span></article>
+      <article class="card rv" data-t="exodoncias" tabindex="0" role="button"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V9"/><path d="M8 13l4-4 4 4"/><path d="M5 4h14"/></svg></div><h3>Exodoncias</h3><p>Extracción segura de piezas dentales cuando es necesario, con técnica cuidadosa y control del dolor.</p><span class="more">Ver detalles →</span></article>
+      <article class="card rv" data-t="protesis" tabindex="0" role="button"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11c0-3 2-5 4-5 1.500 0 2 .8 4 .8S14.500 6 16 6c2 0 4 2 4 5"/><path d="M5 11c0 2 1 2.500 2 2.500S9 12 12 12s3.500 1.500 5 1.500S19 13 19 11"/></svg></div><h3>Prótesis dental</h3><p>Prótesis fijas y removibles para devolver la masticación, el habla y la confianza al sonreír.</p><span class="more">Ver detalles →</span></article>
+      <article class="card rv" data-t="endodoncia" tabindex="0" role="button"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M9 7l3-4 3 4"/><path d="M10 12l2 3 2-3"/></svg></div><h3>Endodoncia</h3><p>Tratamiento de conductos para salvar dientes con la pulpa dañada o infectada y aliviar el dolor.</p><span class="more">Ver detalles →</span></article>
+      <article class="card rv" data-t="periodoncia" tabindex="0" role="button"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18c3-6 5-9 8-9s5 3 8 9"/><path d="M8 18c1-3 2-4 4-4s3 1 4 4"/></svg></div><h3>Periodoncia</h3><p>Cuidado de encías y tejidos de soporte: tratamiento de gingivitis y periodontitis para conservar tus dientes.</p><span class="more">Ver detalles →</span></article>
+      <article class="card rv" data-t="espigo" tabindex="0" role="button"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l-1 5H9z"/><path d="M12 8v13"/><path d="M9 14h6"/></svg></div><h3>Espigo muñón</h3><p>Reconstrucción de dientes tratados con endodoncia y muy destruidos, como base para una corona.</p><span class="more">Ver detalles →</span></article>
+      <article class="card rv" data-t="odontopediatria" tabindex="0" role="button"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.500"/><path d="M5 20c0-4 3-6 7-6s7 2 7 6"/></svg></div><h3>Odontopediatría</h3><p>Atención amable y lúdica para los más pequeños: prevención, sellantes y tratamientos adaptados.</p><span class="more">Ver detalles →</span></article>
+      <article class="card rv" data-t="cirugia" tabindex="0" role="button"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 3 6 5 6 9a6 6 0 0 1-12 0c0-4 3-6 6-9z"/></svg></div><h3>Cirugía oral</h3><p>Procedimientos quirúrgicos menores en entorno controlado, priorizando tu seguridad y recuperación.</p><span class="more">Ver detalles →</span></article>
+      <article class="card rv" data-t="diagnostico" tabindex="0" role="button"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.500-4.500"/></svg></div><h3>Diagnóstico y prevención</h3><p>Evaluación completa, plan de tratamiento claro y educación para mantener tu salud oral a largo plazo.</p><span class="more">Ver detalles →</span></article>
+    </div>
+  </div>
+</section>
+
+<section class="proceso" id="proceso">
+  <div class="wrap">
+    <span class="eyebrow rv">Tu atención</span>
+    <h2 class="rv">Cómo es tu primera cita</h2>
+    <p class="lead rv">Un proceso claro, sin sorpresas, pensado para que te sientas cómodo desde el primer minuto.</p>
+    <div class="steps">
+      <div class="pstep rv"><b>01</b><h3>Contacto</h3><p>Me escribes por WhatsApp o desde el formulario y coordinamos día y hora.</p></div>
+      <div class="pstep rv"><b>02</b><h3>Evaluación</h3><p>Revisión completa, historia clínica y radiografías si se necesitan.</p></div>
+      <div class="pstep rv"><b>03</b><h3>Plan de tratamiento</h3><p>Te explico los hallazgos y armamos juntos un plan por etapas y prioridades.</p></div>
+      <div class="pstep rv"><b>04</b><h3>Tratamiento y control</h3><p>Realizamos el tratamiento con comodidad y damos seguimiento hasta tu alta.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="intern" id="internado">
+  <div class="wrap">
+    <div class="rv">
+      <span class="eyebrow">Internado 2027</span>
+      <h2>Busco pacientes para mi internado</h2>
+      <p class="lead">Estoy en la etapa final de mi carrera y necesito pacientes con tratamientos pendientes. Si tú o alguien de tu familia los necesita, puedo atenderles con dedicación. Toca un tratamiento para conocerlo:</p>
+      <div class="tags">
+        <button data-t="endodoncia">Endodoncias</button><button data-t="exodoncias">Exodoncias</button><button data-t="restauraciones">Restauraciones</button><button data-t="periodoncia">Periodoncia</button><button data-t="espigo">Espigo muñón</button><button data-t="odontopediatria">Odontopediatría</button>
+      </div>
+      <a href="#contacto" class="btn">Quiero ser atendido</a>
+    </div>
+    <div class="offers rv">
+      <div><b>Atención dedicada</b><span>Tiempo para explicarte cada paso y resolver todas tus dudas.</span></div>
+      <div><b>Plan de tratamiento claro</b><span>Sabrás qué necesitas, en qué orden y cuántas citas aproximadamente.</span></div>
+      <div><b>Todas las edades</b><span>Niños, adultos y adultos mayores son bienvenidos.</span></div>
+      <div><b>Coordinación sencilla</b><span>Costos, horarios y lugar se acuerdan directamente por WhatsApp.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="gallery" id="galeria">
+  <div class="wrap">
+    <span class="eyebrow rv">Galería</span>
+    <h2 class="rv">Un vistazo a mi día a día</h2>
+    <div class="masonry" id="masonry">
+      <figure class="rv"><img loading="lazy" src="img/foto0.jpg" alt="Selección de color para prótesis"><figcaption>Selección de color · prótesis</figcaption></figure>
+      <figure class="rv"><img loading="lazy" src="img/foto8.jpg" alt="Atención odontopediátrica"><figcaption>Odontopediatría</figcaption></figure>
+      <figure class="rv"><img loading="lazy" src="img/foto3.jpg" alt="Procedimiento quirúrgico" style="object-fit:cover"><figcaption>Cirugía oral</figcaption></figure>
+      <figure class="rv"><img loading="lazy" src="img/foto2.jpg" alt="Con una paciente"><figcaption>Pacientes felices</figcaption></figure>
+      <figure class="rv"><img loading="lazy" src="img/foto12.jpg" alt="Atención a un niño"><figcaption>Trabajo en equipo</figcaption></figure>
+      <figure class="rv"><img loading="lazy" src="img/foto6.jpg" alt="Sala de cirugía"><figcaption>Quirófano</figcaption></figure>
+      <figure class="rv"><img loading="lazy" src="img/foto14.jpg" alt="Odontóloga en práctica clínica"><figcaption>Práctica clínica</figcaption></figure>
+      <figure class="rv"><img loading="lazy" src="img/foto9.jpg" alt="Atención a un niño en clínica"><figcaption>Sonrisas pequeñas</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="blog">
+  <div class="wrap">
+    <span class="eyebrow rv">Blog</span>
+    <h2 class="rv">Aprende a cuidar tu sonrisa</h2>
+    <p class="lead rv">Consejos simples, basados en lo que veo a diario en clínica.</p>
+    <div class="posts" id="posts"></div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap">
+    <span class="eyebrow rv">Preguntas frecuentes</span>
+    <h2 class="rv">Resolvemos tus dudas</h2>
+    <div id="faqlist" style="margin-top:40px"></div>
+  </div>
+</section>
+
+<section class="contact" id="contacto">
+  <div class="wrap">
+    <div class="rv">
+      <span class="eyebrow">Contacto</span>
+      <h2>¿Quieres ser atendido? Escríbeme</h2>
+      <p class="lead">Estoy en mi internado y busco pacientes que necesiten endodoncias, exodoncias, restauraciones, periodoncia, espigo muñón u odontopediatría. Escríbeme y coordinamos tu cita en Chiclayo.</p>
+      <div class="info">
+        <a href="https://wa.me/51933537778" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+          <div><small>Teléfono / WhatsApp</small><b>+51 933 537 778</b></div></a>
+        <a href="mailto:laubegaa@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+          <div><small>Correo</small><b>laubegaa@gmail.com</b></div></a>
+        <a href="https://www.instagram.com/molarrmindd/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.500" cy="6.500" r=".6"/></svg>
+          <div><small>Instagram</small><b>@molarrmindd</b></div></a>
+      </div>
+    </div>
+    <form class="rv" id="form">
+      <h3>Solicita tu cita</h3>
+      <div><label for="n">Nombre</label><input id="n" required placeholder="Tu nombre"></div>
+      <div><label for="t">Tratamiento de interés</label>
+        <select id="t"><option>Evaluación / consulta</option><option>Limpieza dental</option><option>Detartraje</option><option>Curación / restauración</option><option>Incrustación</option><option>Endodoncia</option><option>Exodoncia</option><option>Periodoncia</option><option>Espigo muñón</option><option>Cirugía oral</option><option>Prótesis dental</option><option>Odontopediatría</option><option>Otro</option></select></div>
+      <div><label for="m">Mensaje</label><textarea id="m" placeholder="Cuéntame brevemente qué necesitas"></textarea></div>
+      <button class="btn fill" type="submit" style="justify-content:center">Enviar por WhatsApp</button>
+      <p class="note">Al enviar se abrirá WhatsApp con tu mensaje listo para mandar.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a href="#inicio" class="brand"><img src="img/logo.png" alt="">MolarMind</a>
+    <span>© <span id="y"></span> MolarMind · Lauren Begazo Fernandez</span>
+    <span><a href="https://www.instagram.com/molarrmindd/" target="_blank" rel="noopener">Instagram</a> · <a href="mailto:laubegaa@gmail.com">Correo</a></span>
+  </div>
+</footer>
+
+<div class="modal" id="modal"><div class="panel" id="panel"></div></div>
+<div class="lb" id="lb"><img alt=""></div>
+
+<script src="data.js"></script>
+<script>
+const nav=document.getElementById('nav'),links=document.getElementById('links');
+addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>40));
+document.getElementById('burger').onclick=()=>links.classList.toggle('open');
+links.querySelectorAll('a').forEach(a=>a.onclick=()=>links.classList.remove('open'));
+document.getElementById('y').textContent=new Date().getFullYear();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*90+'ms';io.observe(el)});
+const lb=document.getElementById('lb');
+document.querySelectorAll('#masonry img').forEach(i=>i.onclick=()=>{lb.querySelector('img').src=i.src;lb.classList.add('on')});
+lb.onclick=()=>lb.classList.remove('on');
+
+/* ===== Modales, blog y FAQ ===== */
+const modal=document.getElementById('modal'),panel=document.getElementById('panel');
+const li=a=>a.map(x=>`<li>${x}</li>`).join('');
+function openModal(html){panel.innerHTML=`<button class="close" aria-label="Cerrar">×</button>`+html;modal.classList.add('on');document.body.style.overflow='hidden';modal.scrollTop=0;panel.querySelector('.close').onclick=closeModal;panel.querySelectorAll('[data-go]').forEach(a=>a.onclick=()=>{const v=a.dataset.go;closeModal();if(v){t.value=[...t.options].find(o=>o.text===v)?v:t.value}setTimeout(()=>document.getElementById('contacto').scrollIntoView({behavior:'smooth'}),50)})}
+function closeModal(){modal.classList.remove('on');document.body.style.overflow=''}
+modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();lb.classList.remove('on')}});
+function showT(k){const d=TRATAMIENTOS[k];if(!d)return;
+ openModal(`<div class="cover" style="background-image:url(${d.img})"><small>${d.etiqueta}</small><h2>${d.titulo}</h2></div>
+ <div class="body"><p class="intro">${d.intro}</p>
+ <div class="cols"><div><h4>¿A quién se le puede realizar?</h4><ul>${li(d.quien)}</ul></div>
+ <div><h4>Cuidados posteriores</h4><ul>${li(d.cuidados)}</ul></div></div>
+ <h4 style="margin-top:30px">¿Cómo se hace? Paso a paso</h4><ol>${li(d.pasos)}</ol>
+ <div class="chip">⏱ <span><b>Duración:</b> ${d.duracion}</span></div>
+ <div class="note">${d.nota}</div>
+ <div class="foot"><a class="btn fill" href="#contacto" data-go="${d.opt}">Solicitar esta atención</a><a class="btn line" href="https://wa.me/51933537778?text=${encodeURIComponent('Hola Lauren, quisiera consultar sobre: '+d.titulo)}" target="_blank" rel="noopener">Consultar por WhatsApp</a></div></div>`)}
+document.querySelectorAll('[data-t]').forEach(c=>{c.addEventListener('click',()=>showT(c.dataset.t));c.addEventListener('keydown',e=>{if(e.key==='Enter')showT(c.dataset.t)})});
+document.getElementById('posts').innerHTML=ARTICULOS.map(a=>`<article class="post rv" data-a="${a.id}" tabindex="0"><img loading="lazy" src="${a.img}" alt="" style="object-position:${a.pos}"><div><div class="t"><small>${a.cat}</small></div><h3>${a.titulo}</h3><p>${a.resumen}</p><span class="rd">Leer artículo →</span></div></article>`).join('');
+document.querySelectorAll('.post').forEach(el=>{const open=()=>{const a=ARTICULOS.find(x=>x.id===el.dataset.a);
+ openModal(`<div class="cover" style="background-image:url(${a.img});background-position:${a.pos}"><small>${a.cat}</small><h2>${a.titulo}</h2></div><div class="body art"><div class="meta">Lauren Begazo Fernandez</div><p class="intro" style="font-size:1.15rem;color:var(--taupe-d);font-family:var(--serif);font-style:italic">${a.resumen}</p>${a.cuerpo.map(p=>`<p>${p}</p>`).join('')}<div class="note">Este artículo es informativo y no reemplaza una evaluación profesional. Si tienes molestias, agenda una consulta.</div><div class="foot"><a class="btn fill" href="#contacto" data-go="Evaluación / consulta">Agendar una consulta</a></div></div>`)};
+ el.onclick=open;el.onkeydown=e=>{if(e.key==='Enter')open()}});
+document.getElementById('faqlist').innerHTML=FAQ.map(f=>`<details class="qa rv"><summary>${f.q}</summary><p>${f.a}</p></details>`).join('');
+document.querySelectorAll('.bar').forEach(b=>io.observe(b));
+document.querySelectorAll('.rv').forEach(el=>{if(!el.classList.contains('in'))io.observe(el)});
+document.getElementById('form').onsubmit=e=>{e.preventDefault();
+  const txt=`Hola, soy ${n.value}. Me interesa: ${t.value}. ${m.value}`.trim();
+  open('https://wa.me/51933537778?text='+encodeURIComponent(txt),'_blank')};
+</script>
+</body>
+</html>
